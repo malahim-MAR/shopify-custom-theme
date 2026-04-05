@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'header.css' | asset_url | stylesheet_tag: preload: true }}
+
+    {% render 'meta-tags' %}
+    {% render 'css-variables' %}
+    
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template | handleize }}">
+    {% section 'header' %}
+
+    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% comment %} {% section 'footer' %} {% endcomment %}
+
+    {{ 'header.js' | asset_url | script_tag }}
+    
+    <script>
+      window.routes = { 
+        cart_add_url: '{{ routes.cart_add_url }}', 
+        cart_url: '{{ routes.cart_url }}', 
+        cart_update_url: '{{ routes.cart_update_url }}'
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<div class="malahim-welcome">
+  <h1>Hello Malahim</h1>
+</div>
+
+{% stylesheet %}
+  .malahim-welcome {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh;
+    width: 100%;
+    background-color: var(--color-background);
+  }
+
+  .malahim-welcome h1 {
+    font-size: 3rem;
+    color: var(--color-foreground);
+    font-family: var(--font-primary--family);
+    animation: fadeIn 1.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Malahim Welcome",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Malahim Welcome",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
